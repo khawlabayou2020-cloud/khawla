@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Smith's Portfolio</title>
+    <style>
+        /* CSS: Using Flexbox and Grid for modern, responsive layout */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        body.dark {
+            background-color: #333;
+            color: #f4f4f4;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1rem;
+            margin: 0;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem;
+            transition: background-color 0.3s;
+        }
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        main {
+            margin-top: 80px;
+            padding: 2rem;
+        }
+        section {
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        body.dark section {
+            background-color: #444;
+            color: #f4f4f4;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+        .flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .skill-item {
+            background-color: #e9ecef;
+            padding: 1rem;
+            border-radius: 4px;
+            flex: 1 1 200px;
+        }
+        body.dark .skill-item {
+            background-color: #555;
+        }
+        .project-item {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .project-item:hover {
+            transform: scale(1.05);
+        }
+        body.dark .project-item {
+            background-color: #666;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        input, textarea, button {
+            padding: 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+        }
+        body.dark .modal-content {
+            background-color: #444;
+            color: #f4f4f4;
+        }
+        footer {
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+        }
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>John Smith's Portfolio</h1>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <button id="theme-toggle">Toggle Theme</button>
+    </header>
+    <main class="container">
+        <section id="about">
+            <h2>About Me</h2>
+            <p>Hi, I'm John Smith, a web development student passionate about creating interactive websites. This portfolio highlights my skills and projects.</p>
+        </section>
+        <section id="skills">
+            <h2>Skills</h2>
+            <div class="flex" id="skills-list">
+                <!-- Dynamically rendered by JS -->
+            </div>
+        </section>
+        <section id="projects">
+            <h2>Projects</h2>
+            <input type="text" id="filter-input" placeholder="Filter by category (e.g., Web)">
+            <div class="grid" id="projects-list">
+                <!-- Dynamically rendered by JS -->
+            </div>
+        </section>
+        <section id="contact">
+            <h2>Contact</h2>
+            <form id="contact-form">
+                <input type="text" id="name" placeholder="Name" required>
+                <input type="email" id="email" placeholder="Email" required>
+                <textarea id="message" placeholder="Message" required></textarea>
+                <button type="submit">Send</button>
+            </form>
+            <p id="form-feedback"></p>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 John Smith. Email: john@example.com</p>
+    </footer>
+    <div id="project-modal" class="modal flex">
+        <div class="modal-content">
+            <h3 id="modal-title"></h3>
+            <p id="modal-description"></p>
+            <button id="close-modal">Close</button>
+        </div>
+    </div>
+    <script>
+        // JS Features: Theme toggle with local storage, dynamic rendering, filtering, modal, form validation, nav enhancement
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) body.classList.add(savedTheme);
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark');
+            localStorage.setItem('theme', body.classList.contains('dark') ? 'dark' : '');
+        });
+        const skills = [
+            { name: 'HTML/CSS', level: 'Expert' },
+            { name: 'JavaScript', level: 'Advanced' },
+            { name: 'Responsive Design', level: 'Proficient' },
+            { name: 'UI/UX', level: 'Intermediate' }
+        ];
+        const skillsList = document.getElementById('skills-list');
+        skills.forEach(skill => {
+            const div = document.createElement('div');
+            div.className = 'skill-item';
+            div.innerHTML = `<h3>${skill.name}</h3><p>${skill.level}</p>`;
+            skillsList.appendChild(div);
+        });
+        const projects = [
+            { title: 'Portfolio Site', category: 'Web', desc: 'Responsive portfolio with JS features.' },
+            { title: 'E-commerce App', category: 'Web', desc: 'Demo site with product listings.' },
+            { title: 'Data Viz Tool', category: 'JS', desc: 'Interactive charts using JS.' },
+            { title: 'Chat App', category: 'JS', desc: 'Simple real-time chat simulation.' }
+        ];
+        const projectsList = document.getElementById('projects-list');
+        function renderProjects(filtered = projects) {
+            projectsList.innerHTML = '';
+            filtered.forEach(p => {
+                const div = document.createElement('div');
+                div.className = 'project-item';
+                div.innerHTML = `<h3>${p.title}</h3><p>${p.category}</p>`;
+                div.addEventListener('click', () => openModal(p));
+                projectsList.appendChild(div);
+            });
+        }
+        renderProjects();
+        document.getElementById('filter-input').addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            const filtered = projects.filter(p => p.category.toLowerCase().includes(query));
+            renderProjects(filtered);
+        });
+        const modal = document.getElementById('project-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-description');
+        function openModal(p) {
+            modalTitle.textContent = p.title;
+            modalDesc.textContent = p.desc;
+            modal.style.display = 'flex';
+        }
+        document.getElementById('close-modal').addEventListener('click', () => modal.style.display = 'none');
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const feedback = document.getElementById('form-feedback');
+            if (!name || !email || !message) {
+                feedback.textContent = 'All fields required.';
+                feedback.style.color = 'red';
+            } else if (!/\S+@\S+\.\S+/.test(email)) {
+                feedback.textContent = 'Valid email needed.';
+                feedback.style.color = 'red';
+            } else {
+                feedback.textContent = 'Sent!';
+                feedback.style.color = 'green';
+                localStorage.setItem('lastMsg', JSON.stringify({ name, email, message }));
+                e.target.reset();
+            }
+        });
+        const navLinks = document.querySelectorAll('nav a');
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            let current = '';
+            sections.forEach(s => {
+                if (window.scrollY >= s.offsetTop - 100) current = s.id;
+            });
+            navLinks.forEach(l => {
+                l.classList.remove('active');
+                if (l.getAttribute('href').substring(1) === current) l.classList.add('active');
+            });
+        });
+        navLinks.forEach(l => {
+            l.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.getElementById(l.getAttribute('href').substring(1));
+                window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
